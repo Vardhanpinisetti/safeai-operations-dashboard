@@ -62,8 +62,9 @@ function createApp(options = {}) {
   return app;
 }
 
+const app = createApp();
+
 if (require.main === module) {
-  const app = createApp();
   const port = Number(process.env.PORT || 3000);
   const server = app.listen(port, error => {
     if (error) {
@@ -79,4 +80,8 @@ if (require.main === module) {
   });
 }
 
-module.exports = { createApp, isIsoDate };
+// Vercel's Express preset expects the Express instance itself as the module export.
+// Keep the factory helpers attached for local tests and custom app instances.
+module.exports = app;
+module.exports.createApp = createApp;
+module.exports.isIsoDate = isIsoDate;

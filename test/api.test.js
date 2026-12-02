@@ -1,6 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { createApp } = require('../server');
+const exportedApp = require('../server');
+const { createApp } = exportedApp;
 
 async function startTestServer(t) {
   const server = createApp().listen(0, '127.0.0.1');
@@ -13,6 +14,8 @@ async function startTestServer(t) {
 }
 
 test('health and usage endpoints return actual cleaned dataset and metadata', async t => {
+  assert.equal(typeof exportedApp, 'function', 'server.js exports an Express app for Vercel');
+  assert.equal(typeof exportedApp.createApp, 'function', 'server.js retains its test app factory');
   const base = await startTestServer(t);
   const health = await fetch(`${base}/api/health`);
   assert.equal(health.status, 200);
