@@ -1,0 +1,32 @@
+node_modules/
+
+# Secrets and local environment configuration
+.env
+.env.*
+!.env.example
+
+# Logs and temporary files
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.tmp
+*.temp
+tmp/
+temp/
+
+# Generated build, coverage, and browser test output
+coverage/
+.nyc_output/
+dist/
+build/
+playwright-report/
+test-results/
+*.trace.zip
+qa-*.js
+qa-*.mjs
+browser-qa.*
+
+# Operating system files
+.DS_Store
+Thumbs.db
